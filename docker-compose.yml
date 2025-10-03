@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+web:
+build: .
+ports:
+- "8000:8000"
+volumes:
+- ./:/app
+environment:
+- DATABASE_URL=postgresql://postgres:postgres@db:5432/entdb
+db:
+image: postgres:15
+environment:
+POSTGRES_PASSWORD: postgres
+volumes:
+- pgdata:/var/lib/postgresql/data
+volumes:
+pgdata:
